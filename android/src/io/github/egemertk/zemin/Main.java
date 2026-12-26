@@ -30,7 +30,7 @@ public class Main extends Activity {
     w.setWebViewClient(new WebViewClient() {
       @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
         Uri u = r.getUrl();
-        if (HOST.equals(u.getHost()) && "https".equals(u.getScheme())) return false;
+        if (HOST.equals(u.getHost()) && "https".equals(u.getScheme()) && !String.valueOf(u.getPath()).endsWith(".apk")) return false;
         try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (Exception e) { }
         return true;
       }
