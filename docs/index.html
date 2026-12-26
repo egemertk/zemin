@@ -392,8 +392,8 @@ const WEB=!window.claude;
 async function room(){if(RM)return RM;if(WEB)return RM=await mqRoom();if(!window.claude?.use)return null;return RM=await Promise.race([window.claude.use("room"),new Promise(r=>setTimeout(r,12000,null))])}
 function closeNet(){try{LB?.leave()}catch{}LB=null;for(const f of off)try{f()}catch{}off=[];pr=[];try{rm?.leave().catch(()=>{})}catch{}rm=null;Q=null}
 const NOROOM=WEB?"Online bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.":"Online bağlantı kurulamadı. Claude hesabıyla giriş yapmış ve bu sayfaya davet edilmiş olman gerekir.";
-/* web sürümü: üç açık mesaj sunucusuna birden bağlanır, biri çökse de maç sürer. Durum her 7 saniyede yinelenir, kaybolan mesaj kendini onarır */
-const HOSTS=window.ZEMIN_HOSTS||["wss://broker.emqx.io:8084/mqtt","wss://broker.hivemq.com:8884/mqtt","wss://mqtt.eclipseprojects.io/mqtt"],TOP="zemin-oyun-9k4t/1/";
+/* web sürümü: iki açık mesaj sunucusuna birden bağlanır, biri çökse de maç sürer. Durum her 7 saniyede yinelenir, kaybolan mesaj kendini onarır */
+const HOSTS=window.ZEMIN_HOSTS||["wss://broker.emqx.io:8084/mqtt","wss://broker.hivemq.com:8884/mqtt"],TOP="zemin-oyun-9k4t/1/";
 async function mqRoom(){if(!window.mqtt)await new Promise((ok,no)=>{const s=document.createElement("script");s.src="mqtt.min.js";s.onload=ok;s.onerror=no;document.head.append(s)}).catch(()=>{});if(!window.mqtt)return null;
  const id=crypto.randomUUID?.()||Math.random().toString(36).slice(2)+Date.now(),rooms=new Map,cs=HOSTS.map(u=>mqtt.connect(u,{clientId:"zmn"+Math.random().toString(16).slice(2,14),reconnectPeriod:2500,connectTimeout:9000,keepalive:30,clean:true}));
  const up=()=>cs.some(c=>c.connected);for(const c of cs){c.on("error",()=>{});c.on("connect",()=>{for(const[t,R]of rooms){c.subscribe(t,{qos:1});R.send()}});c.on("message",(t,b)=>{if(b.length>12000)return;let d;try{d=JSON.parse(b.toString())}catch{return}const R=rooms.get(t);if(R&&d&&typeof d.id==="string"&&d.id!==id)R.got(d)})}
