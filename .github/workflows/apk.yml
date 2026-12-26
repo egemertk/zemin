@@ -1,0 +1,26 @@
+name: APK
+on:
+  push: { branches: [main], paths: ["android/**", ".github/workflows/apk.yml"] }
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    env: { KS: "${{ secrets.ANAHTAR }}", KP: "${{ secrets.ANAHTAR_SIFRE }}", GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Derle ve imzala
+        run: |
+          set -euo pipefail
+          test -n "$KS" && test -n "$KP" || { echo "::error::ANAHTAR ve ANAHTAR_SIFRE gizli degerleri eksik"; exit 1; }
+          cd android; BT=$(ls -d $ANDROID_HOME/build-tools/[0-9]* | grep -v rc | sort -V | tail -1); J=$(ls $ANDROID_HOME/platforms/android-[0-9]*/android.jar | sort -V | tail -1)
+          mkdir -p o/c o/d; $BT/aapt2 compile --dir res -o o/res.zip
+          $BT/aapt2 link -o o/a.apk -I $J --manifest AndroidManifest.xml --min-sdk-version 26 --target-sdk-version 34 --version-code $(cat SURUM) --version-name 1.$(cat SURUM) o/res.zip
+          javac -source 8 -target 8 -cp $J -d o/c $(find src -name '*.java')
+          $BT/d8 --release --min-api 26 --lib $J --output o/d $(find o/c -name '*.class')
+          (cd o/d && zip -q ../a.apk classes.dex); $BT/zipalign -p 4 o/a.apk o/b.apk
+          echo "$KS" | base64 -d > $RUNNER_TEMP/k.jks
+          $BT/apksigner sign --ks $RUNNER_TEMP/k.jks --ks-pass env:KP --out Zemin.apk o/b.apk
+          $BT/apksigner verify --print-certs Zemin.apk; ls -la Zemin.apk
+      - name: Yayinla
+        run: V=1.$(cat android/SURUM); gh release delete "v$V" -y --cleanup-tag || true; gh release create "v$V" android/Zemin.apk --target ${{ github.sha }} --title "Zemin $V" --notes "Android uygulamasi. Oyun guncellemeleri kendiliginden gelir."
