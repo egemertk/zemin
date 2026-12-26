@@ -1,6 +1,9 @@
-const V="zemin-39bd44c24a",F=["./","mqtt.min.js","manifest.webmanifest","icon-192.png","icon-512.png"];
-addEventListener("install",e=>e.waitUntil(caches.open(V).then(c=>Promise.all(F.map(f=>fetch(f,{cache:"no-cache"}).then(r=>{if(!r.ok)throw f;return c.put(f,r)}))))));
-addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("zemin-")&&x!==V&&x!=="zemin-font").map(x=>caches.delete(x)))).then(()=>clients.claim())));
-addEventListener("message",e=>{if(e.data==="go")skipWaiting()});
+const V="zemin-82cb4c3fc0",F=["./","mqtt.min.js","manifest.webmanifest","icon-192.png","icon-512.png"];
+/* sitede her yenileme en yeni sürümü açar; Android uygulamasında yeni sürüm Kur'a basılınca geçer */
+const app=async()=>/ZeminApp/.test(navigator.userAgent)||!!await(await caches.open("zemin-mod")).match("app");
+addEventListener("install",e=>e.waitUntil((async()=>{const c=await caches.open(V);await Promise.all(F.map(async f=>{const r=await fetch(f,{cache:"no-cache"});if(!r.ok)throw f;if(f==="./"&&!(await r.clone().text()).includes('ZEMIN_V="'+V.slice(6)+'"'))throw"eski kopya";await c.put(f,r)}));if(!await app())skipWaiting()})()));
+addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("zemin-")&&x!==V&&x!=="zemin-font"&&x!=="zemin-mod").map(x=>caches.delete(x)))).then(()=>clients.claim())));
+addEventListener("message",e=>{if(e.data==="go")skipWaiting();if(e.data==="v")e.ports[0].postMessage(V.slice(6));if(e.data==="app")e.waitUntil(caches.open("zemin-mod").then(c=>c.put("app",new Response("1"))))});
+async function page(){const old=await(await caches.open(V)).match("./");if(old&&await app())return old;const net=fetch("./",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r});if(!old)return net;return Promise.race([net.catch(()=>old),new Promise(k=>setTimeout(k,3000,old))])}
 addEventListener("fetch",e=>{const q=e.request,u=new URL(q.url);if(q.method!=="GET")return;if(/fonts\.(googleapis|gstatic)\.com$/.test(u.host))return e.respondWith(caches.open("zemin-font").then(async c=>await c.match(q)||fetch(q).then(r=>{c.put(q,r.clone());return r})));
-if(u.origin!==location.origin||/\.(apk|json)$/.test(u.pathname))return;e.respondWith(caches.open(V).then(async c=>await c.match(q.mode==="navigate"?"./":q,{ignoreSearch:true})||fetch(q)))});
+if(u.origin!==location.origin||/\.(apk|json)$/.test(u.pathname))return;if(q.mode==="navigate")return e.respondWith(page());e.respondWith(caches.open(V).then(async c=>await c.match(q,{ignoreSearch:true})||fetch(q)))});
