@@ -1,0 +1,14 @@
+name: Online test
+on:
+  push: { branches: [main], paths: ["test/**", ".github/workflows/test.yml"] }
+permissions: { contents: write }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir /tmp/t && cp test/online.mjs /tmp/t && cd /tmp/t && npm init -y >/dev/null && npm i playwright mqtt@5.10.1 >/dev/null && npx playwright install --with-deps chromium >/dev/null && node online.mjs
+          mkdir /tmp/y && cd /tmp/y && cp /tmp/sonuc.txt . && echo "$GITHUB_SHA" > kaynak && git init -qb test-sonuc && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm test
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" test-sonuc
