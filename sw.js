@@ -1,4 +1,4 @@
-const V="zemin-2acb52be6a",F=["./","mqtt.min.js","manifest.webmanifest","icon-192.png","icon-512.png"];
+const V="zemin-276135a4cd",F=["./","mqtt.min.js","manifest.webmanifest","icon-192.png","icon-512.png"];
 addEventListener("install",e=>e.waitUntil(caches.open(V).then(c=>Promise.all(F.map(f=>fetch(f,{cache:"no-cache"}).then(r=>{if(!r.ok)throw f;return c.put(f,r)}))))));
 addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("zemin-")&&x!==V&&x!=="zemin-font").map(x=>caches.delete(x)))).then(()=>clients.claim())));
 addEventListener("message",e=>{if(e.data==="go")skipWaiting()});
