@@ -8,7 +8,7 @@ def r(a,b,n=1):
 i=h.index('function sttc(e){');j=h.index('const artOne=',i)
 h=h[:i]+'''function pic(e,n,f){const w=e.clientWidth,h=e.clientHeight;if(!WEB||!w||!classic())return false;let i=SIM.get(n);if(!i){i=new Image;i.decoding="async";i.src=`${n}.webp?v=${SV0}`;SIM.set(n,i)}if(i.bad)return false;e.dataset.pic=n;
  const d=()=>{const c=cvs(e,w,h),W=f?Math.max(w,h*i.width/i.height):Math.min(w,h*1.613),H=W*i.height/i.width;c.imageSmoothingQuality="high";c.drawImage(i,(w-W)/2,(h-H)/2,W,H)};if(i.complete&&i.width)d();else{i.addEventListener("load",()=>e.isConnected&&e.dataset.pic===n&&d(),{once:true});i.addEventListener("error",()=>{i.bad=1;if(e.isConnected&&e.dataset.art)artOne(e)},{once:true})}return true}
-const classic=()=>(U.sb||"b0")==="b0"&&(U.sp||"p0")==="p0",lite=()=>WEB&&innerWidth<760&&classic(),chV=()=>U.ch?1:0;
+const classic=()=>(U.sb||"b0")==="b0"&&(U.sp||"p0")==="p0",lite=()=>WEB&&innerWidth<560&&classic(),chV=()=>U.ch?1:0;
 function sttc(e){const n=e.dataset.art,f=e.classList.contains("full"),w=e.clientWidth,h=e.clientHeight;if(n==="day")return pic(e,`d${chV()}-${dI()}`);if(!SN.test(n)||f&&!(Math.abs(w/h/SA[n]-1)<.3)||!f&&SA[n]&&n!=="ed")return false;return pic(e,`a${chV()}-${n}`,f)}
 /* 3B çizici yalnızca gerektiğinde iner */
 let z3on=false;function z3Load(){if(z3on||!WEB||!window.Z3SRC)return;z3on=true;const s=document.createElement("script");s.async=true;s.src=window.Z3SRC;s.onerror=()=>z3Fail();document.head.append(s);setTimeout(()=>{if(!window.Z3)z3Fail()},12000)}
@@ -39,7 +39,7 @@ function logoRun(){if(lite())return logoLt();if(lgT||calm||z3W||window.Z3?.live(
 r('setTimeout(crowdJoin,700);setTimeout(accStart,900);','setTimeout(crowdJoin,1900);setTimeout(accStart,2400);')
 # acilis resimlerini erkenden iste
 i=h.index('<!--WEBHEAD--><script>');j=h.index('</script>',i)+9
-h=h[:i]+'''<!--WEBHEAD--><script>try{const u=JSON.parse(localStorage.getItem("zemin-1"))||{},c=+!!u.ch,t=Math.max(360,Math.min(470,innerHeight*.58))>397?"t":"s";if(innerWidth<760&&(u.sb||"b0")==="b0"&&(u.sp||"p0")==="p0")for(const n of["f"+c+t+".webp?v=%s","lg.webp?v=%s","a"+c+"-net.webp?v=%s","a"+c+"-ai.webp?v=%s"])new Image().src=n}catch{}</script>'''%(FV,FV,'@SV@','@SV@')+h[j:]
+h=h[:i]+'''<!--WEBHEAD--><script>try{const u=JSON.parse(localStorage.getItem("zemin-1"))||{},c=+!!u.ch,t=Math.max(360,Math.min(470,innerHeight*.58))>397?"t":"s";if(innerWidth<560&&(u.sb||"b0")==="b0"&&(u.sp||"p0")==="p0")for(const n of["f"+c+t+".webp?v=%s","lg.webp?v=%s","a"+c+"-net.webp?v=%s","a"+c+"-ai.webp?v=%s"])new Image().src=n}catch{}</script>'''%(FV,FV,'@SV@','@SV@')+h[j:]
 import json;SV=json.load(open('poster2.json'))['v'];h=h.replace('@SV@',SV)
 # ---- uygulama dosyasi: WebView download ozniteligini yok sayar, bagi tarayiciya ver
 r('if(d.v>ZeminApp.version())$("apkn").hidden=false','if(d.v>ZeminApp.version()){const a=$("apkn");a.hidden=false;a.removeAttribute("download");a.onclick=()=>tip("Tarayıcı açılıyor. İnen dosyayı aç, üstüne kur")}')

@@ -9,15 +9,6 @@ for ch in(0,1):
         g.wait_for_timeout(500)
         if g.evaluate("document.body.classList.contains('z3')"):break
     g.wait_for_timeout(1500)
-    if ch==0:
-        T=[]
-        g.set_viewport_size({'width':384,'height':800});g.wait_for_timeout(500);st=g.add_style_tag(content='#tb,#tabs,#ht p{visibility:hidden}')
-        for sg in(0,1):
-            for k in range(3):
-                g.evaluate("([k,s])=>Z3.logo(k,!!s)",[k,sg]);g.wait_for_timeout(250)
-                for i in range(1 if sg else 5):
-                    x=g.locator('#logo span').nth(i).bounding_box();T.append(Image.open(io.BytesIO(g.screenshot(clip=x))).convert('RGB').resize((156,156),Image.LANCZOS))
-        W=Image.new('RGB',(156*len(T),156));[W.paste(t,(i*156,0)) for i,t in enumerate(T)];W.save(S+'lg.webp','WEBP',quality=86,method=6);W.save('LG.png');print(len(T))
     def cap(call,w,h,name,q=84,size=None):
         if os.path.exists(S+name):return
         u=g.evaluate("([w,h])=>{const e=document.createElement('canvas');e.style.cssText=`position:fixed;left:0;top:0;width:${w}px;height:${h}px`;document.body.append(e);%s;const u=e.toDataURL();e.remove();return u}"%call,[w,h])
