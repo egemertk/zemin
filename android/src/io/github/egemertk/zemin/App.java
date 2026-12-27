@@ -28,6 +28,7 @@ public class App extends Activity {
     s.setJavaScriptEnabled(true);
     s.setDomStorageEnabled(true);
     s.setTextZoom(100);
+    s.setMediaPlaybackRequiresUserGesture(false);
     s.setAllowFileAccess(false);
     s.setUserAgentString(s.getUserAgentString() + " ZeminApp/1");
     w.addJavascriptInterface(new Bridge(), "ZeminApp");
@@ -41,6 +42,9 @@ public class App extends Activity {
       @Override public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError e) {
         if (r.isForMainFrame()) v.loadDataWithBaseURL(null, "<meta name=viewport content='width=device-width'><body style='background:#1b1c1f;color:#f1ebde;font:18px sans-serif;display:grid;place-items:center;height:90vh;text-align:center'><div>Zemin'in ilk a&ccedil;&#305;l&#305;&#351;&#305; i&ccedil;in internet gerekiyor.<br><br><a style='color:#f1ebde' href='" + URL + "'>Tekrar dene</a></div>", "text/html", "utf-8", null);
       }
+    });
+    w.setDownloadListener(new android.webkit.DownloadListener() {
+      public void onDownloadStart(String u, String a, String d, String m, long l) { try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(u))); } catch (Exception e) { } }
     });
     setContentView(w);
     if (b == null || w.restoreState(b) == null) w.loadUrl(URL);
