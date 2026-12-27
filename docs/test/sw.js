@@ -1,0 +1,9 @@
+const V="ztest-49e83d936e",F=["./","mqtt.min.js","manifest.webmanifest","icon-192.png","icon-512.png"];
+/* sitede her yenileme en yeni sürümü açar; Android uygulamasında yeni sürüm Kur'a basılınca geçer */
+const app=async()=>/ZeminApp/.test(navigator.userAgent)||!!await(await caches.open("ztest-mod")).match("app");
+addEventListener("install",e=>e.waitUntil((async()=>{const c=await caches.open(V);await Promise.all(F.map(async f=>{const r=await fetch(f,{cache:"no-cache"});if(!r.ok)throw f;if(f==="./"&&!(await r.clone().text()).includes('ZEMIN_V="'+V.slice(6)+'"'))throw"eski kopya";await c.put(f,r)}));if(!await app())skipWaiting()})()));
+addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("ztest-")&&x!==V&&x!=="ztest-font"&&x!=="ztest-mod").map(x=>caches.delete(x)))).then(()=>clients.claim())));
+addEventListener("message",e=>{if(e.data==="go")skipWaiting();if(e.data==="v")e.ports[0].postMessage(V.slice(6));if(e.data==="app")e.waitUntil(caches.open("ztest-mod").then(c=>c.put("app",new Response("1"))))});
+async function page(){const old=await(await caches.open(V)).match("./");if(old&&await app())return old;const net=fetch("./",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r});if(!old)return net;return Promise.race([net.catch(()=>old),new Promise(k=>setTimeout(k,3000,old))])}
+addEventListener("fetch",e=>{const q=e.request,u=new URL(q.url);if(q.method!=="GET")return;if(/fonts\.(googleapis|gstatic)\.com$/.test(u.host))return e.respondWith(caches.open("ztest-font").then(async c=>await c.match(q)||fetch(q).then(r=>{c.put(q,r.clone());return r})));
+if(u.origin!==location.origin||u.pathname.startsWith(new URL("test/",registration.scope).pathname)||/\.(apk|json)$/.test(u.pathname))return;if(q.mode==="navigate")return e.respondWith(page());e.respondWith(caches.open(V).then(async c=>await c.match(q,{ignoreSearch:true})||fetch(q)))});
