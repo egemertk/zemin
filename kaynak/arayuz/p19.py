@@ -48,6 +48,6 @@ m=re.search(r'<nav id="tabs".*?</nav>',h,re.S)[0];B=re.findall(r'<button data-t.
 css=open('stil3.css').read()+open('stil4.css').read();r('<nav id="tabs"','<style>\n'+css+'</style>\n<nav id="tabs"')
 r('if(k==="lig")show("puz");','if(k==="lig")$("puz").hidden?show("puz"):openLig(ligNow());')
 # logo yedegi de hizli
-r('duration:170,easing:"ease-in"','duration:120,easing:"ease-in"');r('duration:260,easing:"cubic-bezier(.2,.9,.3,1.3)"})}},go','duration:160,easing:"ease-out"})}},go');r('`<b>${c}</b>`),1150)','`<b>${c}</b>`),760)');r('lgT=setTimeout(f,2600)},3600)','lgT=setTimeout(f,1100)},1800)')
+r('duration:170,easing:"ease-in"','duration:120,easing:"ease-in"');r('duration:260,easing:"cubic-bezier(.2,.9,.3,1.3)"})}},go','duration:160,easing:"ease-out"})}},go');r('`<b>${c}</b>`),1150)','`<b>${c}</b>`),760)');r('lgT=setTimeout(f,2600)},3600)','lgT=setTimeout(f,(f.n=((f.n||0)+1)%3)?450:4300)},2600)')
 i=h.index('$("road").onclick=',h.index('const DAY0=')) if 0 else -1
 open('page.html','w').write(h)
