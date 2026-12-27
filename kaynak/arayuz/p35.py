@@ -35,4 +35,5 @@ h=h[:i]+'''#hl3{position:absolute;z-index:-1;left:0;top:0;width:100%;height:100%
 '''.replace('@LV@',LV)+h[j:]
 r('lite=()=>WEB&&innerWidth<560&&classic()','lite=()=>WEB&&innerWidth<560')
 r('if(!WEB||!w||!classic())return false;','if(!WEB||!w||!classic()&&!lite())return false;')
+r('#hl3{position:absolute;','@media(min-width:760px) and (max-width:1020px){#cards .dl1 .art{width:140px!important;height:140px!important;margin:0!important;flex:none}#cards .dl1{gap:12px}#cards .dl1 b{font-size:20px;font-stretch:100%}#cards .dl1 em{font-size:15px;white-space:nowrap}}#hl3{position:absolute;')
 open('page.html','w').write(h)
