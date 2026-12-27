@@ -83,10 +83,10 @@ function tick(now){raf=0;if(!on||!rdy)return;raf=api.raf(tick);if(first||t0===0)
  if(now>next&&!An.length&&!quiet)play(now);let mv=An.length>0;for(const a of An){if(now<a.t)continue;if(a.on){a.on();a.on=null}a.u=Math.min(1,(now-a.t)/a.d);a.f(a.u)}An=An.filter(a=>!(a.u>=1));let la=false;
  if(!quiet&&now>ln&&LT.length){const fl=(o,sg,k)=>{o.pk=o.k;o.ps=o.sg?o.k:o.ch;o.sg=sg;o.k=k;o.a=now;o.r=-PI};li=(li+2)%5;const o=LT[li];if(o&&!o.a&&!o.sg){fl(o,true,(o.k+1)%3);o.bk=now+760}lc=(lc+1)%3;ln=now+(lc?450:4300)}
  for(const o of LT){if(o.a){la=true;const u=Math.min(1,(now-o.a)/280);o.r=-PI*(1-ez(u));if(u>=1){o.a=0;o.r=0}}else if(o.sg&&now>o.bk){o.pk=o.k;o.ps=o.k;o.sg=false;o.a=now;o.r=-PI;la=true}}
- if(!mv&&!la&&now-last<30&&last)return;last=now;draw(now,mv);if(St.say){St.say=0;post({ok:1})}}
-function go(){if(on&&rdy&&!raf){St.say=1;draw.f=0;raf=api.raf(tick)}}
+ if(!mv&&!la&&now-last<30&&last)return;last=now;draw(now,mv);if(St.say&&!--St.say)post({ok:1})}
+function go(){if(on&&rdy&&!raf){St.say=3;draw.f=0;raf=api.raf(tick)}}
 const api={out:()=>{},raf:f=>requestAnimationFrame(f),msg(d){if(d.cv){Object.assign(St,d.st);quiet=d.quiet;on=d.on;load(d.cv,d.v).catch(e=>post({err:String(e)}));d.cv.addEventListener?.("webglcontextlost",()=>{rdy=false;on=false;post({lost:1})});return}
- if(d.st){const c=St.ch;Object.assign(St,d.st);if(rdy){if(c!==St.ch){const n=()=>{fit();draw.f=0;go()};if(have[St.ch?1:0])n();else men().then(n)}else{fit();draw.f=0;last=0;if(on&&!raf)go()}}}if("on"in d){on=d.on;if(on)go()}
+ if(d.st){const c=St.ch;Object.assign(St,d.st);if(rdy){if(c!==St.ch){const n=()=>{fit();draw.f=0;go()};if(have[St.ch?1:0])n();else men().then(n)}else{fit();draw.f=0;last=0;if(on&&!raf)go()}}}if(d.go){next=Math.min(next,performance.now()+500)}if("on"in d){on=d.on;if(on)go()}
  if(d.at!==undefined){/* deneme: tek kare */on=false;const a=d.at;if(!d.keep){reset(0,0);t0=0;next=1600}draw.f=0;first=false;for(let t=0;t<=a;t+=16){if(t>next&&!An.length)play(t);for(const x of An){if(t<x.t)continue;if(x.on){x.on();x.on=null}x.u=Math.min(1,(t-x.t)/x.d);x.f(x.u)}An=An.filter(x=>!(x.u>=1))}draw(a,true);post({shot:1})}}};
 if(typeof document==="undefined"){api.out=x=>postMessage(x);onmessage=e=>api.msg(e.data)}else window.L3=api;
 })();
