@@ -2,6 +2,8 @@ import hashlib,os,shutil,json,sys
 T='test' in sys.argv;O='/home/claude/pwa/site-test' if T else '/home/claude/pwa/site';os.makedirs(O,exist_ok=True)
 h=open('dist/index.html').read().replace('<!--WEBHEAD-->','<script>window.ZEMIN_APK=1</script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1b1c1f"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="description" content="Taşın gücü kendinde değil, üzerinde durduğu karede. Satranç benzeri strateji oyunu."><meta property="og:title" content="Zemin"><meta property="og:description" content="Ezbersiz strateji oyunu. Gel oynayalım.">')
 shutil.copy('/home/claude/pwa/node_modules/mqtt/dist/mqtt.min.js',O)
+shutil.copy('dist/zemin3d.js',O);
+z=hashlib.sha1(open('dist/zemin3d.js','rb').read()).hexdigest()[:8];h+=f'<script async src="zemin3d.js?v={z}"></script>'
 json.dump({"name":"Zemin Test" if T else "Zemin","short_name":"Zemin Test" if T else "Zemin","description":"Ezbersiz strateji oyunu","lang":"tr","id":"./","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#1b1c1f","theme_color":"#1b1c1f","categories":["games"],"icons":[{"src":f"icon-{s}.png","sizes":f"{s}x{s}","type":"image/png","purpose":p} for s,p in((192,"any"),(512,"any"))]+[{"src":"icon-mask.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]},open(O+'/manifest.webmanifest','w'),ensure_ascii=False)
 open(O+'/apk.json','w').write('{"v":'+open('/home/claude/repo/android/SURUM').read().strip()+'}')
 if T:
@@ -10,7 +12,7 @@ if T:
     for f in('icon-192.png','icon-512.png','icon-mask.png'):shutil.copy('/home/claude/pwa/site/'+f,O)
 v=hashlib.sha1(h.encode()).hexdigest()[:10]
 open(O+'/index.html','w').write(h.replace('<script>window.ZEMIN_APK=1</script>',f'<script>window.ZEMIN_APK=1;window.ZEMIN_V="{v}"</script>'))
-open(O+'/sw.js','w').write('''const V="zemin-%s",F=["./","mqtt.min.js","manifest.webmanifest","icon-192.png","icon-512.png"];
+open(O+'/sw.js','w').write('''const V="zemin-%s",F=["./","mqtt.min.js","zemin3d.js","manifest.webmanifest","icon-192.png","icon-512.png"];
 /* sitede her yenileme en yeni sürümü açar; Android uygulamasında yeni sürüm Kur'a basılınca geçer */
 const app=async()=>/ZeminApp/.test(navigator.userAgent)||!!await(await caches.open("zemin-mod")).match("app");
 addEventListener("install",e=>e.waitUntil((async()=>{const c=await caches.open(V);await Promise.all(F.map(async f=>{const r=await fetch(f,{cache:"no-cache"});if(!r.ok)throw f;if(f==="./"&&!(await r.clone().text()).includes('ZEMIN_V="'+V.slice(6)+'"'))throw"eski kopya";await c.put(f,r)}));if(!await app())skipWaiting()})()));
