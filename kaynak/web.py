@@ -26,3 +26,4 @@ if(u.origin!==location.origin||u.pathname.startsWith(new URL("test/",registratio
 '''%v);print('test' if T else 'surum',v)
 if T:
     s=open(O+'/sw.js').read().replace('"zemin-','"ztest-');open(O+'/sw.js','w').write(s)
+    import yasal;yasal.yaz(O)
