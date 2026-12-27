@@ -19,7 +19,7 @@ h=h[:i]+'''<div id="cn2"><div class="ac">${[a,b].map(t=>`<div><i class="hr" styl
 r("Math.round((e.clientX-r.left-8)/(r.width-16)","Math.round((e.clientX-r.left-14)/(r.width-28)")
 r('">Sonuç ekranı</button>','">Sonuç</button>')
 css=open('stil7.css').read()
-if os.path.exists('poster.json'):
+if 0:
     P=json.load(open('poster.json'))
     for v,s in(('0','.pst'),('1','.pst.pch')):
         for k,u in P[v].items():

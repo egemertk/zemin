@@ -1,7 +1,9 @@
 package io.github.egemertk.zemin;
 
 import android.app.Activity;
+import android.content.ComponentName;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Bundle;
 import android.webkit.JavascriptInterface;
@@ -12,7 +14,7 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
 /** Siteyi tam ekran acar. Oyun guncellemeleri siteden gelir, APK'yi yenilemek gerekmez. */
-public class Main extends Activity {
+public class App extends Activity {
   static final String HOST = "egemertk.github.io", URL = "https://" + HOST + "/zemin/";
   WebView w;
 
@@ -20,6 +22,8 @@ public class Main extends Activity {
     super.onCreate(b);
     w = new WebView(this);
     w.setBackgroundColor(0xff1b1c1f);
+    w.setVerticalScrollBarEnabled(false);
+    w.setHorizontalScrollBarEnabled(false);
     WebSettings s = w.getSettings();
     s.setJavaScriptEnabled(true);
     s.setDomStorageEnabled(true);
@@ -45,6 +49,18 @@ public class Main extends Activity {
   class Bridge {
     @JavascriptInterface public int version() {
       try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionCode; } catch (Exception e) { return 0; }
+    }
+    /** Ana ekran simgesi: .Main varsayilan, .K1-.K3 digerleri. Once yenisi acilir, sonra digerleri kapanir. */
+    @JavascriptInterface public void setIcon(final int n) {
+      if (n < 0 || n > 3) return;
+      runOnUiThread(new Runnable() { public void run() {
+        String[] a = {".Main", ".K1", ".K2", ".K3"};
+        PackageManager p = getPackageManager(); String k = getPackageName();
+        try {
+          p.setComponentEnabledSetting(new ComponentName(k, k + a[n]), PackageManager.COMPONENT_ENABLED_STATE_ENABLED, PackageManager.DONT_KILL_APP);
+          for (int i = 0; i < a.length; i++) if (i != n) p.setComponentEnabledSetting(new ComponentName(k, k + a[i]), PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP);
+        } catch (Exception e) { }
+      } });
     }
     @JavascriptInterface public void share(final String t) {
       runOnUiThread(new Runnable() { public void run() {
