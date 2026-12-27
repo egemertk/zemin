@@ -1,0 +1,20 @@
+h=open('page.html').read()
+def r(a,b,n=1):
+    global h
+    assert h.count(a)==n,(h.count(a),a[:120]); h=h.replace(a,b)
+# arkadas masasi: hamle basina 3 dakika
+r('"20+10":[1200,10]}','"20+10":[1200,10],m3:[180,0,1]}')
+r('{b:TC[k][0]*1000,i:TC[k][1]*1000,k}','{b:TC[k][0]*1000,i:TC[k][1]*1000,k,p:!!TC[k][2]}')
+r('tcN=k=>k==="0"?"Süresiz":k','tcN=k=>k==="0"?"Süresiz":k==="m3"?"Hamleye 3 dk":k')
+r('if(left!==undefined)k[t]=left;','if(left!==undefined)k[t]=left;if(G.tc?.p)k[t]=G.tc.b;')
+r('if(!TCS.includes(c.tc))c.tc="5+3";const ','if(c.opp==="net"?c.tc==="0":c.tc==="m3")c.tc=c.opp==="net"?"m3":"0";const TL=c.opp==="net"?["m3",...QT]:TCS;if(!TL.includes(c.tc))c.tc="5+3";const ')
+r('TCS.map(k=>[k,k==="0"?"Süresiz":k])','TL.map(k=>[k,tcN(k)])')
+r('if(!TCS.includes(U.cfg.tc))U.cfg.tc="5+3";$("cards")','if(!TCS.includes(U.cfg.tc)&&U.cfg.tc!=="m3")U.cfg.tc="5+3";$("cards")')
+r('["3+2","5+3","10+5"].map(k=>[k,k]),CC.tc)','["m3","3+2","5+3","10+5"].map(k=>[k,tcN(k)]),CC.tc)')
+r('(3\\+2|5\\+3|10\\+5)$/','(3\\+2|5\\+3|10\\+5|m3)$/')
+r('${S?S[2]:"5+3"} süre,','${S?.[2]==="m3"?"hamle başına 3 dakika":(S?S[2]:"5+3")+" süre"},')
+r('c[t]<1e4&&c[t]>0)','c[t]<(G.tc?.p?3e4:1e4)&&c[t]>0)')
+r(' if(run1()&&c[G.s.t]<=0){',' if(G.tc?.p&&run1()&&G.s.t===G.me&&c[G.me]<=3e4&&c[G.me]>0&&w30!==G.hist.length){w30=G.hist.length;tone(880,880,.14,.18,0,"sine");tone(880,880,.14,.18,.28,"sine");buzz([60,90,60]);tip("Son 30 saniye, hamleni yap")}\n if(run1()&&c[G.s.t]<=0){')
+r('const run1=()=>','let w30=-1;const run1=()=>')
+r('</style>\n<nav id="tabs"','#opts [data-k=tc] button,#cho [data-k=tc] button{padding-inline:3px}#fryb [data-k=tc],#cho [data-k=tc]{--n:2!important}\n</style>\n<nav id="tabs"')
+open('page.html','w').write(h)
