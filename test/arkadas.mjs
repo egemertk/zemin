@@ -1,5 +1,6 @@
 import {chromium} from 'playwright';import fs from 'fs';
 const out=[],log=(...a)=>{console.log(...a);out.push(a.join(' '))},U='https://egemertk.github.io/zemin/test/',b=await chromium.launch(),er=[];
+const TS=1798366928;
 const page=async n=>{const c=await b.newContext({viewport:{width:360,height:760}}),g=await c.newPage();g.on('pageerror',e=>er.push(e.message));await g.goto(U);await g.evaluate(n=>localStorage.setItem('ztest-1',JSON.stringify({les:4,spd:2,nick:n})),n);await g.reload();await g.waitForTimeout(6000);return g};
 const mv=g=>g.evaluate(()=>{const B=document.querySelector('#board'),N=Math.sqrt(B.querySelectorAll('[data-i]').length),s={N,p:new Int8Array(N*N),s:new Int8Array(N*N),h:[0,0],t:+document.querySelector('#bot .hand').dataset.h};for(const e of B.querySelectorAll('[data-i]')){const i=+e.dataset.i,l=e.ariaLabel;s.s[i]=/Kale/.test(l)?0:/Fil/.test(l)?1:2;const v=/taş/.test(l)?1:/şah/.test(l)?2:0;s.p[i]=/siyah/.test(l)?-v:v}return pickMove(new Brain,s,2)});
 const tap=async(g,m)=>{for(const i of[m>>6,m&63]){const r=await(i===63?g.locator('#bot .hand'):g.locator(`#board [data-i="${i}"] rect.t`)).boundingBox();await g.mouse.click(r.x+r.width/2,r.y+r.height/2)}};
