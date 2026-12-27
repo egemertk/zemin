@@ -1,5 +1,5 @@
 import hashlib,glob,os
-S='/home/claude/pwa/site/';FV=hashlib.sha1(b''.join(open(f,'rb').read() for f in sorted(glob.glob(S+'f[01]?.*')+glob.glob(S+'lg.webp')))).hexdigest()[:8]
+S='/home/claude/pwa/site/';FV=hashlib.sha1(b''.join(open(f,'rb').read() for f in sorted(glob.glob(S+'lg.webp')))).hexdigest()[:8]
 h=open('page.html').read()
 def r(a,b,n=1):
     global h
