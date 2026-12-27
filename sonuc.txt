@@ -1,0 +1,22 @@
+wss://broker.emqx.io:8084/mqtt BAGLANDI 726ms
+wss://broker.hivemq.com:8884/mqtt BAGLANDI 727ms
+wss://mqtt.eclipseprojects.io/mqtt HATA connack timeout 9001ms
+sayac 1 çevrimiçi 0 oyunda 1 boşta
+masa TN688
+mac acildi true true
+hamle 10 10 iletim ms 90,49,43,47,41,45,39,47,44,38
+rastgele Masa LBTP2 Masa LBTP2 1016ms
+sayfa hatasi []
+apk 200 53891 application/vnd.android.package-archive
+--hesap--
+pc sayac 1 çevrimiçi 0 oyunda 1 boşta
+telefon GIRDI 151ms 490 1 1
+son 490 1 1
+hata []
+--arkadas--
+arkadas B Bora Çevrimiçi Meydan oku | A Ada Çevrimiçi Meydan oku
+mac Rakibinin ilk hamlesi bekleniyor, 29 sn. | İlk hamleni 29 saniye içinde yap, yoksa maçı kaybedersin.
+hamle 6 6 uyari yok
+15 sn bos beklerken yanlis uyari 0
+kopunca Rakibinin bağlantısı koptu. 0:57 içinde dönmezse maçı kazanırsın.
+hata []
