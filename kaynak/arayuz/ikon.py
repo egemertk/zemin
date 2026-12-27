@@ -26,7 +26,7 @@ with sync_playwright() as p:
     for i in range(4):
         n='' if i==0 else str(i)
         os.makedirs(R+'/mipmap-xxhdpi',exist_ok=True)
-        out(i,152,192,f'{S}/icon-{"192" if i==0 else "k"+n}.png')
-        if i==0:out(i,152,512,f'{S}/icon-512.png');out(i,112,512,f'{S}/icon-mask.png')
-        out(i,107,432,f'{R}/drawable-xxhdpi/fg{n}.png');out(i,152,192,f'{R}/mipmap-xxhdpi/ic{n}.png')
+        out(i,152+(12 if i<2 else 0),192,f'{S}/icon-{"192" if i==0 else "k"+n}.png')
+        if i==0:out(i,164,512,f'{S}/icon-512.png');out(i,120,512,f'{S}/icon-mask.png')
+        out(i,107+(9 if i<2 else 0),432,f'{R}/drawable-xxhdpi/fg{n}.png');out(i,152+(12 if i<2 else 0),192,f'{R}/mipmap-xxhdpi/ic{n}.png')
         open(f'{R}/mipmap-anydpi-v26/ic{n}.xml','w').write(f'<?xml version="1.0" encoding="utf-8"?>\n<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"><background android:drawable="@color/bg"/><foreground android:drawable="@drawable/fg{n}"/></adaptive-icon>\n')
