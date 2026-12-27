@@ -1,4 +1,4 @@
-const V="ztest-9da66ed907",F=["./","mqtt.min.js","zemin3d.js","manifest.webmanifest","icon-192.png","icon-512.png"];
+const V="ztest-82e318076f",F=["./","mqtt.min.js","zemin3d.js","manifest.webmanifest","icon-192.png","icon-512.png"];
 /* sitede her yenileme en yeni sürümü açar; Android uygulamasında yeni sürüm Kur'a basılınca geçer */
 const app=async()=>/ZeminApp/.test(navigator.userAgent)||!!await(await caches.open("ztest-mod")).match("app");
 addEventListener("install",e=>e.waitUntil((async()=>{const c=await caches.open(V);await Promise.all(F.map(async f=>{const r=await fetch(f,{cache:"no-cache"});if(!r.ok)throw f;if(f==="./"&&!(await r.clone().text()).includes('ZEMIN_V="'+V.slice(6)+'"'))throw"eski kopya";await c.put(f,r)}));if(!await app())skipWaiting()})()));
