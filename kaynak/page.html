@@ -485,7 +485,7 @@ setInterval(()=>{if(!G?.clk||$("game").hidden)return;const c=clkNow();if(!c)retu
  if(G.tc?.p&&run1()&&G.s.t===G.me&&c[G.me]<=3e4&&c[G.me]>0&&w30!==G.hist.length){w30=G.hist.length;tone(880,880,.14,.18,0,"sine");tone(880,880,.14,.18,.28,"sine");buzz([60,90,60]);tip("Son 30 saniye, hamleni yap")}
  if(run1()&&c[G.s.t]<=0){if(G.mode==="net"&&G.s.t!==G.me){const z=G.tick+G.clk[G.s.t]+2500;if(Date.now()<z||RM?.echo&&RM.echo()<z||meOff())return}run++;G.clk=c;over(1-G.s.t,"süre")}},100);
 /* ---- ekran ---- */
-let swT=0;const DS=[];{const P=HTMLDialogElement.prototype,f=P.showModal;P.showModal=function(){f.call(this);const i=DS.indexOf(this);if(i>=0)DS.splice(i,1);DS.push(this)}}
+let swT=0;const DS=[];{const P=HTMLDialogElement.prototype,f=P.showModal;P.showModal=function(){f.call(this);const i=DS.indexOf(this);if(i>=0)DS.splice(i,1);DS.push(this)};const c=P.close;P.close=function(v){if(this.open)swT=Date.now();return c.call(this,v)}}
 document.addEventListener("close",e=>{const i=DS.indexOf(e.target);if(i>=0){DS.splice(i,1);swT=Date.now()}},true);
 addEventListener("click",e=>{if(e.isTrusted&&e.detail&&Date.now()-swT<380&&!e.target.closest("#board,#pad,#tabs,.hand")){e.stopPropagation();e.preventDefault()}},true);
 const SEC=["home","puz","learn","frs","me","past","new","lobby","game","edit"];

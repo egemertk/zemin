@@ -9,7 +9,7 @@ json.dump({"name":"Zemin Test" if T else "Zemin","short_name":"Zemin Test" if T 
 open(O+'/apk.json','w').write('{"v":'+open('/home/claude/repo/android/SURUM').read().strip()+'}')
 if T:
     # test surumu: kayitlar, onbellek ve online kanal gercek siteden ayri; ilk aciliste gecmis kopyalanir
-    assert h.count('"zemin-')>5; h=h.replace('"zemin-','"ztest-').replace("'zemin-","'ztest-").replace('<script>window.ZEMIN_APK=1</script>','<script>window.ZEMIN_APK=1</script><meta name="robots" content="noindex"><script>try{if(!localStorage["ztest-1"])for(const k of["1","past"]){const v=localStorage["zemin-"+k];if(v)localStorage["ztest-"+k]=v}}catch{}</script><style>body::before{content:"Test sürümü";display:block;text-align:center;font:650 13px/24px Archivo,system-ui,sans-serif;background:#a9803c;color:#14110a}</style>').replace('<title>Zemin','<title>Test, Zemin')
+    assert h.count('"zemin-')>5; h=h.replace('"zemin-','"ztest-').replace("'zemin-","'ztest-").replace('<script>window.ZEMIN_APK=1</script>','<script>window.ZEMIN_APK=1</script><meta name="robots" content="noindex"><script>try{if(!localStorage["ztest-1"])for(const k of["1","past"]){const v=localStorage["zemin-"+k];if(v)localStorage["ztest-"+k]=v}}catch{}</script><style>body::before{content:"Test sürümü";display:block;text-align:center;font:650 13px/24px Archivo,system-ui,sans-serif;background:#a9803c;color:#14110a}body.play::before{display:none}</style>').replace('<title>Zemin','<title>Test, Zemin')
     for f in os.listdir('/home/claude/pwa/site'):
         if f.endswith(('.png','.webp','.bin','l3.js')):shutil.copy('/home/claude/pwa/site/'+f,O)
 v=hashlib.sha1(h.encode()).hexdigest()[:10]

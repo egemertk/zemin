@@ -118,7 +118,7 @@ r('num=o=>Object.fromEntries(Object.entries(o&&typeof o==="object"?o:{}).filter(
 r('function tip(t){const e=$("tip");e.textContent=t;e.hidden=false;clearTimeout(tipT);tipT=setTimeout(()=>e.hidden=true,2600)}','function tip(t,big){const e=$("tip");e.textContent=t;e.classList.toggle("big",!!big);e.hidden=false;try{if(e.showPopover){e.popover="manual";if(e.matches(":popover-open"))e.hidePopover();e.showPopover()}}catch{}clearTimeout(tipT);tipT=setTimeout(()=>{e.hidden=true;try{e.hidePopover?.()}catch{}},big?3000:t.length>44?4200:2600)}')
 # --- pencere kapaninca alttaki dugmeye sizan dokunus
 r('function show(id){clean();','function show(id){clean();if($(id).hidden)swT=Date.now();')
-r('const SEC=["home"','''let swT=0;const DS=[];{const P=HTMLDialogElement.prototype,f=P.showModal;P.showModal=function(){f.call(this);const i=DS.indexOf(this);if(i>=0)DS.splice(i,1);DS.push(this)}}
+r('const SEC=["home"','''let swT=0;const DS=[];{const P=HTMLDialogElement.prototype,f=P.showModal;P.showModal=function(){f.call(this);const i=DS.indexOf(this);if(i>=0)DS.splice(i,1);DS.push(this)};const c=P.close;P.close=function(v){if(this.open)swT=Date.now();return c.call(this,v)}}
 document.addEventListener("close",e=>{const i=DS.indexOf(e.target);if(i>=0){DS.splice(i,1);swT=Date.now()}},true);
 addEventListener("click",e=>{if(e.isTrusted&&e.detail&&Date.now()-swT<380&&!e.target.closest("#board,#pad,#tabs,.hand")){e.stopPropagation();e.preventDefault()}},true);
 const SEC=["home"''')
