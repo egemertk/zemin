@@ -1,13 +1,15 @@
-# açılış: önce kısa animasyon tek başına oynar, ağır 3B hazırlık o bitince başlar
+# yükleme animasyonu en baştan sürekli akar; arkadaki sayfa durur, 3B küçük parçalarla yüklenir, hazır olunca taş yere inince açılır
 h=open('page.html').read()
 def r(a,b,n=1):
     global h
     assert h.count(a)==n,(h.count(a),a[:110]);h=h.replace(a,b)
-r('animation:splt 3.2s cubic-bezier(.5,0,.3,1) infinite}','}');r('#spl i:nth-child(2){background:var(--k1);animation-delay:.8s}','#spl i:nth-child(2){background:var(--k1)}');r('#spl i:nth-child(3){background:var(--k2);animation-delay:1.6s}','#spl i:nth-child(3){background:var(--k2)}')
-r('animation:splx 3.2s cubic-bezier(.45,0,.35,1) infinite}','}');r('animation:sply .8s infinite}','}')
-r('@keyframes splx{0%,6%{transform:none}25%,31%{transform:translateX(83px)}50%,56%{transform:translateX(166px)}75%,81%{transform:translateX(83px)}100%{transform:none}}','#spl.an b{animation:splx 1.15s cubic-bezier(.45,0,.35,1) forwards}#spl.an u{animation:sply .575s 2}#spl.an i{animation:splt .5s .12s cubic-bezier(.5,0,.3,1) forwards}#spl.an i:nth-child(2){animation-delay:.7s}#spl.an i:nth-child(3){animation:none}@keyframes splx{0%,6%{transform:none}46%,56%{transform:translateX(83px)}96%,100%{transform:translateX(166px)}}')
-r('@keyframes splt{0%,8%{transform:none}26%,100%{transform:rotateY(180deg) scaleX(-1)}}','@keyframes splt{from{transform:none}to{transform:rotateY(180deg) scaleX(-1)}}')
-r('function l3go(){if(!WEB||lBad>2)return;','let spA=false;function l3go(){if(!WEB||lBad>2||!spA&&$("spl")&&!$("spl").classList.contains("go"))return;')
-r('function spl(){const e=$("spl");if(!e)return;','function spl(){const e=$("spl");if(!e)return;const hz=()=>{spA=true;if(!$("home").hidden)l3go()};if(calm)hz();else requestAnimationFrame(()=>requestAnimationFrame(()=>{e.classList.add("an");setTimeout(hz,1230)}));')
-r('return end();bar(.25','{spA=true;return end()}bar(.25');r('if(rt>700&&(g&&a','if(spA&&(g&&a')
+r('#spl.go{','body:has(#spl:not(.go))>:not(#spl),body:has(#spl:not(.go))>:not(#spl) *{animation-play-state:paused!important;transition:none!important}#spl.go{')
+r('transition:opacity .38s ease-out}','transition:opacity .22s ease-out}')
+i=h.index('function spl(){');j=h.index('\n',i)
+h=h[:i]+'''function spl(){const e=$("spl");if(!e)return;const t0=performance.now();let rd=0,q=0;const bar=v=>{if(v>q){q=v;e.querySelector("s").style.transform=`scaleX(${v})`}},end=()=>{clearInterval(k);window.OLC?.("ana ekran");e.classList.add("go");lMsg({go:1});setTimeout(()=>e.remove(),260)},k=setInterval(()=>{const n=performance.now(),a=im0(),f=document.fonts.status==="loaded",g=document.body.classList.contains("l3");if($("home").hidden||document.querySelector("dialog[open]")||calm&&rd)return end();bar(.25+(a?.2:0)+(f?.2:0)+(g?.35:0));if(!rd){if(n-t0>700&&(a&&f&&g||lBad>2&&a||n-t0>6000))rd=n;return}const c=(e.querySelector("u").getAnimations?.()[0]?.currentTime||0)%800;if(c<150||n-rd>1000)end()},30)}'''+h[j:]
+r('setTimeout(crowdJoin,1900);setTimeout(accStart,2400)','const sW=(f,d)=>setTimeout(function w(){$("spl")?setTimeout(w,300):f()},d);sW(crowdJoin,1200);sW(accStart,2000)')
+# telefonda ölçüm: yalnız test sitesinde, #olc
+r('</style></head><body>','</style></head><body><script>if(/\\/test\\//.test(location.pathname)&&location.hash==="#olc"){history.replaceState(null,"",location.pathname);sessionStorage.removeItem("zemin-ic");const F=[],E=[];let p=0;window.OLC=n=>E.push([n,Math.round(performance.now())]);try{new PerformanceObserver(l=>l.getEntries().forEach(e=>E.push(["iş "+Math.round(e.duration),Math.round(e.startTime)]))).observe({type:"longtask",buffered:true})}catch{}requestAnimationFrame(function f(t){if(p&&t-p>40)F.push([Math.round(p),Math.round(t-p)]);p=t;if(t<9000)return requestAnimationFrame(f);const g=document.createElement("canvas").getContext("webgl"),x=g?.getExtension("WEBGL_debug_renderer_info"),d=document.createElement("pre");d.style.cssText="position:fixed;inset:0;z-index:99999;margin:0;padding:18px;background:#111;color:#fff;font:14px/1.5 monospace;white-space:pre-wrap;overflow:auto";d.textContent="ZEMİN ÖLÇÜM (ekran görüntüsünü gönder)\\n\\nekran kartı: "+(x?g.getParameter(x.UNMASKED_RENDERER_WEBGL):"?")+"\\nekran: "+innerWidth+"x"+innerHeight+" x"+devicePixelRatio+"\\nişlemci: "+navigator.hardwareConcurrency+" bellek: "+(navigator.deviceMemory||"?")+"\\n\\nolaylar:\\n"+E.sort((a,b)=>a[1]-b[1]).map(e=>e[1]+" ms  "+e[0]).join("\\n")+"\\n\\ntakılmalar (an, süre ms):\\n"+(F.map(a=>a.join("  +")).join("\\n")||"yok");document.body.append(d)})}</script>')
+r('const say=x=>{if(x.c)splC=true;if(x.ok)','window.OLC?.("3D başladı");const say=x=>{if(x.c)splC=true;if(x.ok)window.OLC?.("3D hazır");if(x.ok)')
+
 open('page.html','w').write(h)
